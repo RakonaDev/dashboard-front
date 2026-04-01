@@ -1,59 +1,161 @@
-# DashboardTemp1
+# Dashboard Temp 1
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+## Enlaces principales
 
-## Development server
+- Backend: [Ver aqui](https://github.com/RakonaDev/dashboard)
 
-To start a local development server, run:
+## Descripcion
 
-```bash
-ng serve
+Dashboard administrativo construido con Angular 20. El proyecto esta organizado para separar reglas globales, modulos funcionales, layouts reutilizables y componentes compartidos, facilitando escalabilidad y mantenimiento.
+
+## Arquitectura usada
+
+Este frontend usa una arquitectura combinada de tipo feature-first + core/shared + atomic design.
+
+### 1. Feature-first
+
+Las funcionalidades del negocio viven agrupadas por dominio dentro de `src/app/features`, por ejemplo:
+
+- `features/auth`
+- `features/dashboard`
+- `features/products`
+
+Esto permite que cada modulo tenga su propia logica, vistas y acceso a datos sin mezclar responsabilidades con otras areas.
+
+### 2. Core / Shared / Layouts
+
+La aplicacion separa responsabilidades transversales en carpetas dedicadas:
+
+- `core`: configuracion global, rutas, cache HTTP e infraestructura comun.
+- `shared`: componentes reutilizables, utilidades y piezas UI.
+- `layouts`: estructuras visuales base como dashboard, sidebar y header.
+- `pages`: vistas puntuales o modulos especiales fuera del flujo principal.
+
+### 3. Atomic Design en UI
+
+Dentro de `shared/ui` se usa una organizacion inspirada en Atomic Design:
+
+- `atoms`
+- `molecules`
+- `organism`
+- `templates`
+
+Esto ayuda a construir interfaces reutilizables, consistentes y faciles de evolucionar.
+
+### 4. Standalone Components + rutas componibles
+
+La app usa componentes standalone y definicion de rutas desacoplada:
+
+- composicion central en `app.routes.ts`
+- rutas segmentadas en `core/routes`
+- carga diferida mediante `loadComponent(...)`
+
+Con esto se mejora la modularidad y se reduce el acoplamiento entre pantallas.
+
+### 5. Capa de acceso a datos
+
+En modulos como autenticacion se usa una separacion tipo data-access:
+
+- servicios para consumo de API
+- modelos tipados
+- interceptores HTTP
+- manejo de sesion
+
+Ejemplo: `features/auth/data-access` concentra la comunicacion con backend y la logica de sesion.
+
+### 6. Infraestructura de cliente
+
+El proyecto ya incorpora capacidades modernas de Angular:
+
+- `signals` para estado local reactivo
+- `ChangeDetectionStrategy.OnPush`
+- `provideHttpClient` con interceptores de autenticacion y cache
+- SSR e hidratacion con Angular SSR
+- configuracion global desde `app.config.ts`
+
+## Estructura principal
+
+```text
+src/app/
+	core/            # configuracion, rutas, cache, infraestructura
+	features/        # modulos funcionales por dominio
+	layouts/         # estructuras base de pantalla
+	pages/           # paginas independientes o especiales
+	shared/          # componentes reutilizables, UI y utilidades
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Stack principal
 
-## Code scaffolding
+- Angular 20
+- TypeScript
+- Angular Router
+- Angular SSR
+- RxJS
+- PrimeNG
+- Nebular
+- AG Grid
+- Express para servidor SSR
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Metodologia de trabajo
 
-```bash
-ng generate component component-name
-```
+El proyecto se esta trabajando con Scrum.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Se toma como base un flujo iterativo por sprint, con enfoque en:
 
-```bash
-ng generate --help
-```
+- planificacion de entregables por sprint
+- seguimiento continuo del avance
+- priorizacion de backlog
+- revision incremental de funcionalidades
+- mejora continua del producto y del proceso
 
-## Building
+## Ejecucion local
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Instalar dependencias
 
 ```bash
-ng test
+pnpm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Levantar el frontend
 
 ```bash
-ng e2e
+pnpm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+La aplicacion quedara disponible en [http://localhost:4200](http://localhost:4200).
 
-## Additional Resources
+### Ejecutar pruebas
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+pnpm test
+```
+
+### Generar build
+
+```bash
+pnpm build
+```
+
+## Integracion con backend
+
+El frontend consume actualmente la API configurada en:
+
+```text
+http://localhost:8083/api
+```
+
+La configuracion base se inyecta desde la aplicacion y el login utiliza el endpoint:
+
+```text
+POST /v1/auth/login
+```
+
+## Objetivo de la organizacion tecnica
+
+Esta arquitectura busca:
+
+- escalar nuevas funcionalidades sin desordenar la base del proyecto
+- reutilizar componentes UI de forma consistente
+- centralizar configuracion e infraestructura comun
+- separar layout, negocio y acceso a datos
+- facilitar mantenimiento, pruebas y evolucion del sistema
