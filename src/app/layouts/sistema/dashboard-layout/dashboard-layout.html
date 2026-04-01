@@ -1,0 +1,15 @@
+<div class="dashboard-layout">
+  <app-sidebar
+    [open]="sidebarOpen()"
+    (setOpen)="handleSidebarOpenChange($event)"
+  ></app-sidebar>
+
+  <main
+    class="dashboard-layout__content"
+    [class.dashboard-layout__content--sidebar-collapsed]="!sidebarOpen()"
+  >
+    <div class="dashboard-layout__viewport">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

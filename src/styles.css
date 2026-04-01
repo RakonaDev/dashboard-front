@@ -1,1 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --color-bg-app: #07111f;
+  --color-bg-elevated: #0b1628;
+  --color-bg-panel: #0f1b31;
+  --color-bg-panel-strong: #13223d;
+  --color-bg-hover: rgba(125, 211, 252, 0.08);
+  --color-bg-active: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.18));
+  --color-border-soft: rgba(148, 163, 184, 0.16);
+  --color-border-strong: rgba(125, 211, 252, 0.32);
+  --color-text-primary: #e6eef8;
+  --color-text-secondary: #9fb2c9;
+  --color-text-muted: #6f86a3;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #2563eb;
+  --color-success: #34d399;
+  --color-warning: #f59e0b;
+  --color-danger: #f87171;
+  --shadow-panel: 0 24px 48px rgba(2, 8, 23, 0.45);
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.09), transparent 32%),
+    linear-gradient(180deg, #07111f 0%, #050c17 100%);
+  color: var(--color-text-primary);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+}

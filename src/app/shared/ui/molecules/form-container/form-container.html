@@ -1,0 +1,35 @@
+<form class="form-container" [ngClass]="formClass" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+	<div class="form-container__content" [ngClass]="contentClass">
+		<ng-content select="[form-header]"></ng-content>
+
+		<div class="form-container__fields" [ngClass]="fieldsClass">
+			@for (field of fields; track field.name) {
+				<app-input
+					[id]="field.name"
+					[name]="field.name"
+					[label]="field.label"
+					[icon]="field.icon ?? null"
+					[type]="field.type ?? 'text'"
+					[placeholder]="field.placeholder ?? ''"
+					[autocomplete]="field.autocomplete ?? 'off'"
+					[hint]="field.hint ?? ''"
+					[required]="hasRequiredValidation(field)"
+					[control]="getControl(field.name)"
+					[validationMessages]="getValidationMessages(field)"
+					[wrapperClass]="field.wrapperClass ?? ''"
+					[labelClass]="field.labelClass ?? ''"
+					[inputClass]="field.inputClass ?? ''"
+					[hintClass]="field.hintClass ?? ''"
+					[errorClass]="field.errorClass ?? ''"
+					[formControlName]="field.name"
+				/>
+			}
+		</div>
+
+		<ng-content></ng-content>
+	</div>
+
+	<button class="form-container__submit" [ngClass]="submitButtonClass" type="submit" [disabled]="loading">
+		{{ loading ? 'Enviando...' : submitLabel }}
+	</button>
+</form>

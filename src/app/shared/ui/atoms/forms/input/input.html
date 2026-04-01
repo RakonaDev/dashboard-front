@@ -1,0 +1,64 @@
+<label class="input-field" [ngClass]="wrapperClass()" [attr.for]="id() || name() || null">
+	@if (label()) {
+		<span class="input-field__label" [ngClass]="labelClass()">
+			{{ label() }}
+			@if (required()) {
+				<span class="input-field__required">*</span>
+			}
+		</span>
+	}
+
+	<div class="input-field__control-wrap">
+		@if (icon(); as IconComponent) {
+			<span class="input-field__icon" aria-hidden="true">
+				<ng-container [ngComponentOutlet]="IconComponent" />
+			</span>
+		}
+
+		<input
+		class="input-field__control"
+		[class.input-field__control--with-icon]="!!icon()"
+		[class.input-field__control--with-toggle]="isPasswordField"
+		[class.input-field__control--invalid]="shouldShowErrors"
+		[ngClass]="inputClass()"
+		[attr.id]="id() || name() || null"
+		[attr.name]="name() || null"
+		[attr.type]="resolvedInputType"
+		[attr.placeholder]="placeholder() || null"
+		[attr.autocomplete]="autocomplete() || null"
+		[required]="required()"
+		[disabled]="isDisabled"
+		[value]="value"
+		(input)="handleInput($event)"
+		(blur)="handleBlur()"
+		/>
+
+		@if (isPasswordField) {
+			<button
+				type="button"
+				class="input-field__toggle"
+				[disabled]="isDisabled"
+				[attr.aria-label]="showPassword ? 'Ocultar contrasena' : 'Mostrar contrasena'"
+				(click)="togglePasswordVisibility()"
+			>
+				@if (showPassword) {
+					<ng-container [ngComponentOutlet]="eyeOffIcon" />
+				} @else {
+					<ng-container [ngComponentOutlet]="eyeIcon" />
+				}
+			</button>
+		}
+	</div>
+
+	@if (hint() && !shouldShowErrors) {
+		<span class="input-field__hint" [ngClass]="hintClass()">{{ hint() }}</span>
+	}
+
+	@if (shouldShowErrors) {
+		<div class="input-field__errors">
+			@for (message of errorMessages; track message) {
+				<span class="input-field__error" [ngClass]="errorClass()">{{ message }}</span>
+			}
+		</div>
+	}
+</label>

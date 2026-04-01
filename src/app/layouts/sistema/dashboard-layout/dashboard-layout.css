@@ -1,0 +1,46 @@
+:host {
+	display: block;
+	min-height: 100dvh;
+}
+
+.dashboard-layout {
+	display: flex;
+	min-height: 100dvh;
+	background:
+		radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 24%),
+		linear-gradient(180deg, var(--color-bg-app) 0%, #050c17 100%);
+}
+
+.dashboard-layout__content {
+	flex: 1;
+	min-width: 0;
+	padding: 1rem 1rem 1rem 0;
+	transition: padding 220ms ease;
+}
+
+.dashboard-layout__content--sidebar-collapsed {
+	padding-left: 0.25rem;
+}
+
+.dashboard-layout__viewport {
+	min-height: calc(100dvh - 2rem);
+	padding: 1.5rem;
+	border: 1px solid var(--color-border-soft);
+	border-radius: 28px;
+	background:
+		linear-gradient(180deg, rgba(15, 27, 49, 0.94), rgba(10, 19, 34, 0.98));
+	box-shadow: var(--shadow-panel);
+	backdrop-filter: blur(14px);
+}
+
+@media (max-width: 960px) {
+	.dashboard-layout__content {
+		padding: 0.75rem 0.75rem 0.75rem 0;
+	}
+
+	.dashboard-layout__viewport {
+		min-height: calc(100dvh - 1.5rem);
+		padding: 1rem;
+		border-radius: 24px;
+	}
+}

@@ -1,0 +1,134 @@
+<aside class="sidebar" [class.sidebar--collapsed]="!open">
+  <div class="sidebar__shell">
+    <div class="sidebar__brand">
+      <button
+        type="button"
+        class="sidebar__toggle"
+        [attr.aria-expanded]="open"
+        [attr.aria-label]="open ? 'Contraer sidebar' : 'Expandir sidebar'"
+        (click)="toggleSidebar()"
+      >
+        <ng-container [ngComponentOutlet]="panelIcon" />
+      </button>
+
+      @if (open) {
+        <div class="sidebar__brand-copy">
+          <span class="sidebar__eyebrow">Workspace</span>
+          <strong class="sidebar__title">Control Center</strong>
+          <p class="sidebar__subtitle">Navegacion principal y accesos rapidos.</p>
+        </div>
+      }
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Navegacion principal">
+      @for (item of navigationItems; track item.label) {
+        @if (item.route) {
+          <a
+            class="sidebar__nav-item"
+            [routerLink]="item.route"
+            routerLinkActive="sidebar__nav-item--active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          >
+            <span class="sidebar__icon">
+              <ng-container [ngComponentOutlet]="item.icon" />
+            </span>
+
+            @if (open) {
+              <span class="sidebar__item-copy">
+                <span class="sidebar__item-title">{{ item.label }}</span>
+                <span class="sidebar__item-description">{{ item.description }}</span>
+              </span>
+            }
+          </a>
+        } @else if (item.children?.length) {
+          <div class="sidebar__group" [class.sidebar__group--expanded]="isGroupExpanded(item.label)">
+            <button
+              type="button"
+              class="sidebar__nav-item sidebar__nav-item--group"
+              (click)="toggleGroup(item.label)"
+            >
+              <span class="sidebar__icon">
+                <ng-container [ngComponentOutlet]="item.icon" />
+              </span>
+
+              @if (open) {
+                <span class="sidebar__item-copy">
+                  <span class="sidebar__item-row">
+                    <span class="sidebar__item-title">{{ item.label }}</span>
+
+                    @if (item.badge) {
+                      <span class="sidebar__badge">{{ item.badge }}</span>
+                    }
+                  </span>
+
+                  <span class="sidebar__item-description">{{ item.description }}</span>
+                </span>
+
+                <span class="sidebar__group-chevron" [class.sidebar__group-chevron--open]="isGroupExpanded(item.label)">
+                  <ng-container [ngComponentOutlet]="chevronDownIcon" />
+                </span>
+              }
+            </button>
+
+            @if (open && isGroupExpanded(item.label)) {
+              <div class="sidebar__subitems">
+                @for (child of item.children; track child.label) {
+                  @if (child.route) {
+                    <a
+                      class="sidebar__subitem"
+                      [routerLink]="child.route"
+                      routerLinkActive="sidebar__subitem--active"
+                    >
+                      <span class="sidebar__subitem-icon">
+                        <ng-container [ngComponentOutlet]="child.icon" />
+                      </span>
+                      <span>{{ child.label }}</span>
+                    </a>
+                  } @else {
+                    <button type="button" class="sidebar__subitem sidebar__subitem--disabled" disabled>
+                      <span class="sidebar__subitem-icon">
+                        <ng-container [ngComponentOutlet]="child.icon" />
+                      </span>
+                      <span>{{ child.label }}</span>
+                    </button>
+                  }
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <button type="button" class="sidebar__nav-item sidebar__nav-item--disabled" disabled>
+            <span class="sidebar__icon">
+              <ng-container [ngComponentOutlet]="item.icon" />
+            </span>
+
+            @if (open) {
+              <span class="sidebar__item-copy">
+                <span class="sidebar__item-row">
+                  <span class="sidebar__item-title">{{ item.label }}</span>
+
+                  @if (item.badge) {
+                    <span class="sidebar__badge">{{ item.badge }}</span>
+                  }
+                </span>
+
+                <span class="sidebar__item-description">{{ item.description }}</span>
+              </span>
+            }
+          </button>
+        }
+      }
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__status-mark">ON</div>
+
+      @if (open) {
+        <div class="sidebar__footer-copy">
+          <strong class="sidebar__footer-title">Panel activo</strong>
+          <span class="sidebar__footer-text">Tu menu queda visible incluso en modo compacto.</span>
+        </div>
+      }
+    </div>
+  </div>
+</aside>

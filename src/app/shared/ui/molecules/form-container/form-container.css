@@ -1,0 +1,36 @@
+.form-container {
+	display: grid;
+	gap: 1.5rem;
+	width: 100%;
+}
+
+.form-container__content {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.form-container__fields {
+	display: grid;
+	gap: 1rem;
+}
+
+.form-container__submit {
+	border: none;
+	border-radius: 1rem;
+	background: linear-gradient(135deg, #0f172a, #1d4ed8);
+	color: #fff;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 700;
+	padding: 0.95rem 1.25rem;
+	transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.form-container__submit:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+
+.form-container__submit:disabled {
+	cursor: wait;
+	opacity: 0.7;
+}

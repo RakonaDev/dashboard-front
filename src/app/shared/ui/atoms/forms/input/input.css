@@ -1,0 +1,124 @@
+.input-field {
+	display: grid;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.input-field__label {
+	color: #0f172a;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.input-field__required {
+	color: #b91c1c;
+}
+
+.input-field__control {
+	width: 100%;
+	border: 1px solid #cbd5e1;
+	border-radius: 0.875rem;
+	background: #fff;
+	color: #0f172a;
+	padding: 0.875rem 1rem;
+	font-size: 1rem;
+	outline: none;
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-field__control-wrap {
+	position: relative;
+	width: 100%;
+}
+
+.input-field__icon {
+	position: absolute;
+	left: 0.9rem;
+	top: 50%;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #64748b;
+	pointer-events: none;
+	line-height: 0;
+}
+
+.input-field__control--with-icon {
+	padding-left: 2.75rem;
+}
+
+.input-field__control--with-toggle {
+	padding-right: 2.75rem;
+}
+
+.input-field__toggle {
+	position: absolute;
+	right: 0.65rem;
+	top: 50%;
+	transform: translateY(-50%);
+	height: 2rem;
+	width: 2rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: none;
+	border-radius: 999px;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.input-field__toggle:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+.input-field__toggle:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.input-field__toggle:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.input-field__toggle svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	fill: currentColor;
+}
+
+.input-field__control:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 4px rgb(37 99 235 / 0.12);
+}
+
+.input-field__control:disabled {
+	cursor: not-allowed;
+	background: #f8fafc;
+	color: #64748b;
+}
+
+.input-field__control--invalid {
+	border-color: #dc2626;
+	box-shadow: 0 0 0 4px rgb(220 38 38 / 0.12);
+}
+
+.input-field__hint {
+	color: #64748b;
+	font-size: 0.875rem;
+}
+
+.input-field__errors {
+	display: grid;
+	gap: 0.25rem;
+}
+
+.input-field__error {
+	color: #b91c1c;
+	font-size: 0.875rem;
+}
